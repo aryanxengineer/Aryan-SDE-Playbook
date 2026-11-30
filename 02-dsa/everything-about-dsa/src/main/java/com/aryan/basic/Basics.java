@@ -1,5 +1,7 @@
 package com.aryan.basic;
 
+import java.util.Arrays;
+
 public class Basics {
 
     // Day 1 Problems
@@ -155,6 +157,8 @@ public class Basics {
             arr[end--] = arr[start];
             arr[start++] = temp;
         }
+
+        System.out.println(Arrays.toString(arr));
     }
 
     public int[] removeDuplicate (int[] arr) {

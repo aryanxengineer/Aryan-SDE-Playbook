@@ -9,6 +9,7 @@ public class Main {
         Basics b = new Basics();
 
         int[] arr = {1,0,2,0,3,4};
-        System.out.println(Arrays.toString(b.moveZeroes(arr)));
+        b.reverseArray(arr);
+        System.out.println(Arrays.toString(arr));
     }
 }

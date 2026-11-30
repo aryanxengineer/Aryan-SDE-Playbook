@@ -65,12 +65,68 @@ Assignment Operators → ( =,  +=,  *=,  /=,  %= )
 - **Narrowing:** Also known as explicit, done by programmers manually.
 
 
-### 7. Arrays
-> An array is an object used to store multiple values of same type in contiguous memory. Arrays are fixed size in Java. MultiDimensional arrays in java are used to store data in rows and column.
 
+# Arrays and methods
+
+### 7. Arrays
+> An array is a collection of elements of same data type stored in contiguos memory locations and accessed using an index.
+
+**Why array is needed ?**<br>
+Managing thousands of values becomes difficult but with array it is easy to store and process multiple values.
+
+**Characteristics**<br>
+- Same datatype
+- Fixed size
+- Indexed
+- Insertion
+- Traversing using for and enhaced for loop
+- Length property in an arrya.
+
+**Advantages**<br>
+- Fast access
+- Easy traversal
+- Less memory overhead
+
+**Disadvantages**<br>
+- Fixed size
+- Insertion in middle is costly
+- Deletion is costly
+
+**Methods of creating Arrays**<br>
+- int[] arr = {1, 2, 3, 4};
+- int[] arr = new int[4];
+
+**Why index starts from 0 ?**<br>
+Internally array uses a forumula to calculate the address = base address + (index x size) Now accessing first value we need only base address so if we start from 1 we'll never get the first value but with 0 we can easily access all values without loosing first value.
 
 ### 8. Methods
-> A method is a block of code that performs a specific task when called. Methods can be static or non-static. 
+> A method is a block of code that performs a specific task and can be used whenever needed. Methods can be static or non-static. 
+
+
+**Why methods ?**<br>
+- Code reusability
+- Better readability
+- Easy maintainance
+
+**Types of methods**
+- No returntype no parameters
+- returntype no parameters
+- No returntype but parameters
+- returntype with parameters
+
+**Method Overloading**
+- Same method name but different parameters and can be different numbers of parameters
+
+**Pass by value in Java**
+- In java we only pass copy of variable not the actual value for example - copy of primitive variable, copy of non-primitive reference variable
+
+- C++ supports both pass by value and reference where we pass actual reference to the method not the copy of reference variable.
+
+**Method stack memory**
+- In java, every method call creates a new stack in the memory named call stack memory.
+
+
+
 
 ### 9. Constructor
 > A constructor is a special member of a class that has the same name as the class and is used to initialize objects.In Java, constructors are commonly classified as default, parameterized, and copy constructors.
