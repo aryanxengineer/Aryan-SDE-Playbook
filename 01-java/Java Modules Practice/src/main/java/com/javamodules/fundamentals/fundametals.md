@@ -126,14 +126,26 @@ Internally array uses a forumula to calculate the address = base address + (inde
 - In java, every method call creates a new stack in the memory named call stack memory.
 
 
+# Constructors, this, static, final; write 3 small programs
+
 
 
 ### 9. Constructor
-> A constructor is a special member of a class that has the same name as the class and is used to initialize objects.In Java, constructors are commonly classified as default, parameterized, and copy constructors.
+> A constructor is used to initialize objects and is automatically invoked when an object is created.
+
+**Properties**
+- same name as class
+- no return type
+- initializes objects
+
+**Types of constructors**
+- Default constructors
+- Parameterized constructors
+- Copy constructor
 
 
 ### 10. this keyword
->  In java, this is a special keyword refers to the current object inside class. Using this we can also call another constructor without creating new object.
+>  The this keyword refers to the current object of a class and is commonly used to differentiate instance variable from the local variable.
 
 
 ### 11. static keyword
@@ -141,3 +153,4 @@ Internally array uses a forumula to calculate the address = base address + (inde
 
 
 ### 12. final keyword
+> The final keyword is used to prevent modification, overriding and class inheritance depending on where it is applied.

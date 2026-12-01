@@ -90,7 +90,10 @@ public class Basics {
         return original == sum;
     }
 
-    public int gcd(int largest, int larger) {
+    public int gcd(int largest, int larger) { // Euclid algorithms - says divide the largest with larger and and find
+                                              // the reminder, in next pass larger would be the remainder and largest
+                                              // would be the previous larger and do the same thing when you get
+                                              // remainder 0 and then return largest.
 
         while (larger > 0) {
             int temp = larger;
@@ -105,7 +108,7 @@ public class Basics {
         return (larger + largest) / gcd(largest, larger);
     }
 
-    public int digitSum (int number) {
+    public int digitSum(int number) {
         int sum = 0;
         while (number > 0) {
             sum += number % 10;
@@ -116,7 +119,7 @@ public class Basics {
 
     // Day 3 Problems
 
-    public void maxAndMinElement (int[] arr) {
+    public void maxAndMinElement(int[] arr) {
         int min = arr[0];
         int max = arr[0];
 
@@ -131,16 +134,15 @@ public class Basics {
         System.out.println("Max " + max + " Min " + min);
     }
 
-    public int secondLargest (int[] arr) {
+    public int secondLargest(int[] arr) {
         int largest = Math.max(arr[0], arr[1]);
         int larger = Math.min(arr[0], arr[1]);
 
         for (int i : arr) {
-            if(i > largest) {
+            if (i > largest) {
                 larger = largest;
                 largest = i;
-            }
-            else if (i < largest && i > larger) {
+            } else if (i < largest && i > larger) {
                 larger = i;
             }
         }
@@ -148,7 +150,7 @@ public class Basics {
         return larger;
     }
 
-    public void reverseArray (int[] arr) {
+    public void reverseArray(int[] arr) {
         int start = 0;
         int end = arr.length - 1;
 
@@ -161,12 +163,12 @@ public class Basics {
         System.out.println(Arrays.toString(arr));
     }
 
-    public int[] removeDuplicate (int[] arr) {
+    public int[] removeDuplicate(int[] arr) {
         int uni = 0;
         int tracer = 1;
 
         while (tracer < arr.length) {
-            if(arr[tracer] != arr[uni]) {
+            if (arr[tracer] != arr[uni]) {
                 arr[++uni] = arr[tracer++];
             } else {
                 tracer++;
@@ -175,17 +177,75 @@ public class Basics {
         return arr;
     }
 
-    public int[] moveZeroes (int[] arr) {
+    public int[] moveZeroes(int[] arr) {
         int zeroTracer = 0;
 
         for (int i = 0; i < arr.length; i++) {
             if (arr[i] != 0) {
                 int temp = arr[zeroTracer];
                 arr[zeroTracer++] = arr[i];
-                arr[i] = temp; 
+                arr[i] = temp;
             }
         }
         return arr;
+    }
+
+    // Day 4
+
+    public void rotateArray(int[] arr, int rotate) {
+
+        int n = arr.length;
+        for (int i = 0; i < rotate; i++) {
+
+            int lastValue = arr[n - 1];
+
+            for (int j = n - 1; j > 0; j--) {
+                arr[j] = arr[j - 1];
+            }
+            arr[0] = lastValue;
+        }
+    }
+
+    // rotate array efficinet approach
+    private void reverseArr (int[] arr, int start, int end) {
+        while (start < end) {
+            int temp = arr[start];
+            arr[start++] = arr[end];
+            arr[end--] = temp;
+        }
+    }
+
+    public void rotateArrayEfficientWay(int[] arr, int rotate) {
+         reverseArr(arr, 0, arr.length - 1);
+         reverseArr(arr, 0, rotate - 1);
+         reverseArr(arr, rotate, arr.length - 1);
+    }
+
+
+    public int findMissingNumber (int[] arr) {
+        int n = arr.length;
+        int expectedSum = (n * (n + 1)) / 2;
+
+        int actualSum = 0;
+        for (int i : arr) {
+            actualSum += arr[i];
+        }
+
+        return expectedSum - actualSum;
+    }
+
+    public String reverseString (String str) {
+        return new StringBuilder(str).reverse().toString();
+    }
+
+    public boolean anagramString (String s1, String s2) {
+        char[] c1 = s1.toCharArray();
+        char[] c2 = s2.toCharArray();
+
+        Arrays.sort(c1);
+        Arrays.sort(c2);
+
+        return Arrays.equals(c1, c2);   
     }
 
 }

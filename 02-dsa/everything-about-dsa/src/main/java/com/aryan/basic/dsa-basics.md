@@ -13,7 +13,7 @@
 > Fibonacci series is a sequence where each number is obtained by the previous two numbers. This series usually starts with 0 and 1.
 
 #### Why iterative over recursive ?
-Iterative solution is better, because it uses constant space o(1), while recursive solution consumes extra start memory O(n).
+Iterative solution is better, because it uses constant space o(1), while recursive solution consumes extra stack memory O(n).
 
 
 ### Reverse Number
@@ -65,3 +65,35 @@ Yes, using hashset, but extra space will be required.
 
 ### Move zeros to end
 > I maintain a pointer indicating where non zero element should be placed. Whenever I find a non-zero element. I swap it into that position.
+
+# Rotate Array, Find Missing Number; Strings: Reverse, Palindrome, Character Frequency, Anagram
+
+### Rotate array
+> Array rotations means moving all elements of an array left to right by a specific number of positions while maintaining their order.
+
+**Efficient approach (Reversal algorithm)**
+- Reverse entire array
+- Reverse first K elements
+- Reverse remaining elements
+
+### Find missing number
+> We calculate the expected sum by using the formula n(n + 1)/2 and substract the actual array sum. The remaining value is the missing number.
+
+### Reverse String
+> String reversal means creating a new string with characters arranged in the opposite order.
+
+### Palindrome String
+> Palindrome string remains the same after reversing.
+
+### Character Frequency
+> Hashmap stores characters as keys and frequencies as their values.
+
+### Anagram
+> Two strings are anagram when they have same characters in a same frequency but possible in a different order.
+
+
+**Approach**
+- Convert both strings into character arrays
+- Sort them
+- compare
+
