@@ -1,7 +1,5 @@
 package com.aryan;
 
-import java.util.Arrays;
-
 import com.aryan.basic.Basics;
 
 public class Main {

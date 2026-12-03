@@ -97,3 +97,25 @@ Yes, using hashset, but extra space will be required.
 - Sort them
 - compare
 
+# Frequency Count with HashMap, Two Sum (brute force then HashMap), Contains Duplicate, Maximum Subarray (brute force). 1h: notes and error log
+
+### What is Frequency count ?
+> It is used to calculate how many times an element appears in a collection. Hashmap is commonly used becaused it stores elements in key value-value pairs where key is the element and value is the frequency count.
+
+### Two sum (brute force)
+**Approach 1**
+> In bruteforce we check all the possible pairs and if its sum is equal to the target we return their indices.
+
+**Approach 2**
+> We use a HashMap to store previous numbers and their indices. For every number, we calculate the complement as target minus current number. If the complement already exists in the HashMap, we have found the solution. This reduces time complexity from O(n²) to O(n).
+
+### Contains Duplicate
+
+**Approach 1**
+> For every element of the collection check duplicate is in collection if yes return true other wise false.
+
+**Approach 2**
+> In this approach we use hashset we traverse the collection and put every current element in hashset finally we compare the size of hashset and collection if both are matching means there were no duplicates if they match means duplicate is available. or while putting elements we can also check is that element exists in the hashset or not.
+
+### Maximum subarray (brute force)
+> In brute force we calculate all the possible subarrays and and find their sum and compare with existing sum if new sum is big then update the previous sum. Subarray means continuous element of an array.

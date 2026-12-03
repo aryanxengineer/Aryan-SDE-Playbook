@@ -52,3 +52,29 @@
 ### LIMIT
 > LIMIT is used to fetch only specified numbers of records from a result set.
 
+# BETWEEN, IN, LIKE, IS NULL, aliases, aggregate functions
+
+### BETWEEN
+> Between is used to filter records that lie on with in a specified range, including both boundary values.
+
+### IN
+> IN operator is used to compare a value against mutliple possible values.
+
+### LIKE
+> LIKE is used for pattern matching in strings, Percentage (%) represents multiple characters and underscore (_) represents single character. 
+
+### IS NULL
+> It is used to retrieve rows where a column contains null value.
+
+### aliases
+> Alias is a temporary name assigned to a column or table to improve readability of SQL queries.
+
+### Aggregate funcions
+> Aggregation functios performs operation on a group of rows and return single summarized value.
+
+**Some functions are**
+- COUNT
+- SUM
+- AVG
+- MIN
+- MAX

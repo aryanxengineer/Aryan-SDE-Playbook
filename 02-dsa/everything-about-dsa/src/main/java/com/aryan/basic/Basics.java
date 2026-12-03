@@ -1,6 +1,8 @@
 package com.aryan.basic;
 
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Basics {
 
@@ -247,5 +249,49 @@ public class Basics {
 
         return Arrays.equals(c1, c2);   
     }
+
+    // Day 5
+    public void frequencyCount (int[] arr) {
+        Map<Integer, Integer> map = new HashMap<>();
+
+        for (int i : arr) {
+            map.put(i, map.getOrDefault(i, 0) + 1);
+        }
+
+        for (Map.Entry<Integer, Integer> m : map.entrySet()) {
+            System.out.println(m.getKey() + " and " + m.getValue());
+        }
+    }
+
+    public int[] twoSumApproachOne (int[] arr, int target) {
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = 0; j < arr.length; j++) {
+                if(arr[i] + arr[j] == target) {
+                    return new int[] {i, j};
+                }
+            }
+        }
+
+        return new int[] {-1, -1};
+    }
+
+    public int[] twoSumApproachTwo (int[] arr, int target) {
+
+        Map<Integer, Integer> map = new HashMap<>();        
+
+        for (int i = 0; i < arr.length; i++) {
+            int complement = target - arr[i];
+
+            if(map.containsKey(complement)) {
+                return new int[] {i, map.get(complement)};
+            } else {
+                map.put(null, null);
+            }
+        }
+
+        return new int[] {-1, -1};
+    }
+
+    
 
 }
