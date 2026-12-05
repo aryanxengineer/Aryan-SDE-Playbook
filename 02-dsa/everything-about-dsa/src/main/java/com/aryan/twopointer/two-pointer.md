@@ -110,6 +110,12 @@ If sorting is required first, the total time complexity may be O(n log n).
 
 > Two Pointers is not about having two variables. It is about using two positions strategically to eliminate unnecessary work.
 
+```
+
+
+```
+
+# TWO POINTER RELATED PROBLEMS SOLUTIONS GIVEN BELOW
 
 
 
@@ -153,5 +159,81 @@ This allows us to eliminate unnecessary candidates without checking every possib
 > Don't use nested loops when the sorted order allows pointer elimination.
 
 **Takeaway:** Before using brute force, check whether the input's properties allow you to eliminate candidates efficiently.
+
+```
+-------------------------------------------------------------------------------------------
+
+```
+
+## GFG: Segregate 0s and 1s
+
+**Problem:** Given an array consisting of only 0s and 1s, rearrange it in-place so that all 0s appear on the left side and all 1s appear on the right side.
+
+**Pattern:** Two Pointers — Opposite Direction
+
+### When to Use
+
+- The array needs to be rearranged.
+- The operation must be performed in-place.
+- The array contains only two possible values.
+- We can identify elements that are already on the correct side.
+
+### Core Intuition
+
+Use two pointers:
+
+- `left` starts at the beginning of the array.
+- `right` starts at the end of the array.
+
+The goal is to place 0s on the left and 1s on the right.
+
+**Pointer Movement:**
+
+- If `arr[left] == 0` → the element is already on the correct side, so move `left` forward.
+- If `arr[right] == 1` → the element is already on the correct side, so move `right` backward.
+- If `arr[left] == 1` and `arr[right] == 0` → both elements are on the wrong sides, so swap them and move both pointers.
+
+Continue until `left >= right`.
+
+### Key Observation
+
+Because the array contains only 0s and 1s, every element is either on the correct side or can be placed on the correct side by swapping.
+
+- Moving `left` forward means we have confirmed that the current element is a 0 and is already correctly positioned.
+- Moving `right` backward means we have confirmed that the current element is a 1 and is already correctly positioned.
+- Swapping a 1 on the left with a 0 on the right fixes two misplaced elements at once.
+
+This allows us to rearrange the array without using extra space.
+
+### Algorithm
+
+1. Initialize `left = 0` and `right = n - 1`.
+2. While `left < right`:
+   - If `arr[left] == 0`, increment `left`.
+   - Else if `arr[right] == 1`, decrement `right`.
+   - Else swap `arr[left]` and `arr[right]`, then move both pointers.
+3. Return the modified array.
+
+### Complexity
+
+| Complexity | Cost |
+|---|---|
+| Time | O(n) |
+| Space | O(1) |
+
+### Mistake / Learning
+
+> When using two pointers, check whether each element is already on the correct side before swapping.
+
+### Takeaway
+
+When an array contains only two values and needs to be rearranged in-place, consider whether two pointers can identify correctly placed elements and swap the misplaced ones.
+
+
+```
+-------------------------------------------------------------------------------------------
+
+```
+
 
 

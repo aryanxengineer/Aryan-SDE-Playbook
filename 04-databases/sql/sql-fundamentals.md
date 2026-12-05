@@ -78,3 +78,21 @@
 - AVG
 - MIN
 - MAX
+
+# SQL: GROUP BY, HAVING, WHERE vs HAVING
+
+### GROUP BY
+> GROUP BY is used to group rows that have the same values in a particular column. It is commonly used with aggregate functions such as COUNT, SUM, AVG, MAX and MIN to perform calculations on each group separately.
+
+```
+SELECT department,
+       COUNT(*)
+FROM Employee
+GROUP BY department;
+```
+
+### HAVING
+> HAVING is used to filter grouped data after the GROUP BY operation. It is mainly used with aggregate functions like COUNT, SUM and AVG.
+
+### WHERE vs HAVING
+>WHERE is used to filter individual rows where HAVING is used to filter grouped data after GROUP BY.
