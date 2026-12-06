@@ -234,6 +234,108 @@ When an array contains only two values and needs to be rearranged in-place, cons
 -------------------------------------------------------------------------------------------
 
 ```
+## 26. Remove Duplicates from Sorted Array
+
+**Problem:** Given a sorted array, remove duplicate elements in-place and return the number of unique elements. The relative order of the unique elements must be maintained.
+
+**Pattern:** Two Pointers — Same Direction (Slow and Fast)
+
+### When to Use
+
+- The array is sorted.
+- Duplicate elements are adjacent.
+- We need to remove duplicates while maintaining the relative order.
+- The operation must be performed in-place with O(1) extra space.
+
+### Core Intuition
+
+Use two pointers:
+
+- `currentUnique` tracks the position of the last unique element.
+- `scannerOfNewElement` scans the array to find new unique elements.
+
+The goal is to maintain all unique elements at the beginning of the array.
+
+**Pointer Movement:**
+
+- If `arr[scannerOfNewElement] == arr[currentUnique]` → the element is a duplicate, so move the scanner forward.
+- If `arr[scannerOfNewElement] != arr[currentUnique]` → we have found a new unique element.
+  - Move `currentUnique` forward.
+  - Place the new unique element at `arr[currentUnique]`.
+  - Move the scanner forward.
+
+Continue until the scanner reaches the end of the array.
+
+### Key Observation
+
+Because the array is sorted, all duplicate occurrences of an element are adjacent.
+
+Therefore, we only need to compare the current element with the last unique element.
+
+- `currentUnique` separates the unique elements from the remaining elements.
+- `scannerOfNewElement` searches for the next unique element.
+- When a new unique element is found, we place it immediately after the previous unique element.
+
+This allows us to remove duplicates without creating another array.
+
+### Example
+
+**Input:**
+
+```text
+[1, 1, 2, 2, 3]
+```
+
+| Step | currentUnique | scannerOfNewElement | Action |
+|---|---:|---:|---|
+| 1 | 0 | 1 | Duplicate 1, skip |
+| 2 | 0 | 2 | New unique 2, place at index 1 |
+| 3 | 1 | 3 | Duplicate 2, skip |
+| 4 | 1 | 4 | New unique 3, place at index 2 |
+
+**Array after processing:**
+
+```text
+[1, 2, 3, 2, 3]
+```
+
+**Return:** `3`
+
+The first three elements contain the unique values. The remaining elements do not matter.
+
+### Algorithm
+
+1. If the array is empty, return 0.
+2. Initialize `currentUnique = 0`.
+3. Initialize `scannerOfNewElement = 1`.
+4. While the scanner is less than the array length:
+   - If the current element is different from the last unique element:
+     - Increment `currentUnique`.
+     - Copy the current element to `arr[currentUnique]`.
+   - Move the scanner forward.
+5. Return `currentUnique + 1`.
+
+### Complexity
+
+| Complexity | Cost |
+|---|---|
+| Time | O(n) |
+| Space | O(1) |
+
+### Mistake / Learning
+
+> Do not use opposite-direction pointers or swapping for this problem. Since the array is sorted, duplicates are adjacent, and we only need to overwrite them with new unique elements.
+
+### Takeaway
+
+When removing duplicates from a sorted array in-place, use a slow pointer to track the position of the last unique element and a fast pointer to find the next unique element.
+
+
+
+```
+-------------------------------------------------------------------------------------------
+
+```
 
 
 
