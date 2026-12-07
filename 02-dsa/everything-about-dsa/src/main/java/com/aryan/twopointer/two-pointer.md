@@ -110,232 +110,135 @@ If sorting is required first, the total time complexity may be O(n log n).
 
 > Two Pointers is not about having two variables. It is about using two positions strategically to eliminate unnecessary work.
 
-```
-
-
-```
-
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
 # TWO POINTER RELATED PROBLEMS SOLUTIONS GIVEN BELOW
 
 
+# TWO POINTERS
 
 ## 167. Two Sum II — Input Array Is Sorted
 
 **Problem:** Find two numbers in a sorted array whose sum equals the target. Return their 1-based indices.
 
-**Pattern:** Two Pointers
+**Pattern:** Two Pointers — Opposite Direction
 
-**When to Use:**
-- The array is sorted.
-- We need to find a pair with a specific sum.
-- Pointer movement can be determined by comparing the current sum with the target.
+**Trigger:** Sorted array + pair sum + pointer movement based on sum.
 
-### Core Intuition
+**Core Intuition:**
+- `left = 0`, `right = n - 1`
+- Sum < target → `left++`
+- Sum > target → `right--`
+- Sum == target → answer found.
 
-Place one pointer at the beginning and another at the end of the array.
+**Key Observation:** Sorted order allows us to eliminate candidates without checking every pair.
 
-- If `sum < target` → move `left` forward.
-- If `sum > target` → move `right` backward.
-- If `sum == target` → we have found the answer.
+**Complexity:**
+- Time: O(n)
+- Space: O(1)
 
-### Key Observation
+**My Mistake / Learning:** Don't use nested loops when sorted order allows pointer elimination.
 
-Because the array is sorted:
+---
 
-- Moving `left` forward increases the sum.
-- Moving `right` backward decreases the sum.
+## GFG. Segregate 0s and 1s
 
-This allows us to eliminate unnecessary candidates without checking every possible pair.
-
-### Complexity
-
-| Complexity | Cost |
-|---|---|
-| Time | O(n) |
-| Space | O(1) |
-
-### Mistake / Learning
-
-> Don't use nested loops when the sorted order allows pointer elimination.
-
-**Takeaway:** Before using brute force, check whether the input's properties allow you to eliminate candidates efficiently.
-
-```
--------------------------------------------------------------------------------------------
-
-```
-
-## GFG: Segregate 0s and 1s
-
-**Problem:** Given an array consisting of only 0s and 1s, rearrange it in-place so that all 0s appear on the left side and all 1s appear on the right side.
+**Problem:** Rearrange an array of 0s and 1s in-place, placing all 0s before 1s.
 
 **Pattern:** Two Pointers — Opposite Direction
 
-### When to Use
+**Trigger:** Binary array + in-place rearrangement + misplaced elements can be swapped.
 
-- The array needs to be rearranged.
-- The operation must be performed in-place.
-- The array contains only two possible values.
-- We can identify elements that are already on the correct side.
+**Core Intuition:**
+- `left` starts at the beginning, `right` at the end.
+- `arr[left] == 0` → `left++`
+- `arr[right] == 1` → `right--`
+- Otherwise → swap and move both pointers.
 
-### Core Intuition
+**Key Observation:** Swapping a misplaced 1 with a misplaced 0 fixes both elements.
 
-Use two pointers:
+**Complexity:**
+- Time: O(n)
+- Space: O(1)
 
-- `left` starts at the beginning of the array.
-- `right` starts at the end of the array.
+**My Mistake / Learning:** Check whether elements are already correctly placed before swapping.
 
-The goal is to place 0s on the left and 1s on the right.
+---
 
-**Pointer Movement:**
-
-- If `arr[left] == 0` → the element is already on the correct side, so move `left` forward.
-- If `arr[right] == 1` → the element is already on the correct side, so move `right` backward.
-- If `arr[left] == 1` and `arr[right] == 0` → both elements are on the wrong sides, so swap them and move both pointers.
-
-Continue until `left >= right`.
-
-### Key Observation
-
-Because the array contains only 0s and 1s, every element is either on the correct side or can be placed on the correct side by swapping.
-
-- Moving `left` forward means we have confirmed that the current element is a 0 and is already correctly positioned.
-- Moving `right` backward means we have confirmed that the current element is a 1 and is already correctly positioned.
-- Swapping a 1 on the left with a 0 on the right fixes two misplaced elements at once.
-
-This allows us to rearrange the array without using extra space.
-
-### Algorithm
-
-1. Initialize `left = 0` and `right = n - 1`.
-2. While `left < right`:
-   - If `arr[left] == 0`, increment `left`.
-   - Else if `arr[right] == 1`, decrement `right`.
-   - Else swap `arr[left]` and `arr[right]`, then move both pointers.
-3. Return the modified array.
-
-### Complexity
-
-| Complexity | Cost |
-|---|---|
-| Time | O(n) |
-| Space | O(1) |
-
-### Mistake / Learning
-
-> When using two pointers, check whether each element is already on the correct side before swapping.
-
-### Takeaway
-
-When an array contains only two values and needs to be rearranged in-place, consider whether two pointers can identify correctly placed elements and swap the misplaced ones.
-
-
-```
--------------------------------------------------------------------------------------------
-
-```
 ## 26. Remove Duplicates from Sorted Array
 
-**Problem:** Given a sorted array, remove duplicate elements in-place and return the number of unique elements. The relative order of the unique elements must be maintained.
+**Problem:** Remove duplicates in-place from a sorted array, maintain relative order, and return the number of unique elements.
 
-**Pattern:** Two Pointers — Same Direction (Slow and Fast)
+**Pattern:** Two Pointers — Same Direction
 
-### When to Use
+**Trigger:** Sorted array + remove duplicates in-place + maintain order.
 
-- The array is sorted.
-- Duplicate elements are adjacent.
-- We need to remove duplicates while maintaining the relative order.
-- The operation must be performed in-place with O(1) extra space.
+**Core Intuition:**
+- `currentUnique` tracks the last unique element.
+- `scanner` searches for the next unique element.
+- If different → move `currentUnique` forward and overwrite.
+- Return `currentUnique + 1`.
 
-### Core Intuition
+**Key Observation:** Sorted order makes duplicates adjacent, so comparing with the last unique element is sufficient.
 
-Use two pointers:
+**Complexity:**
+- Time: O(n)
+- Space: O(1)
 
-- `currentUnique` tracks the position of the last unique element.
-- `scannerOfNewElement` scans the array to find new unique elements.
+**My Mistake / Learning:** Don't swap or use opposite-direction pointers. Overwrite duplicates with the next unique element.
 
-The goal is to maintain all unique elements at the beginning of the array.
+---
 
-**Pointer Movement:**
+## 977. Squares of a Sorted Array
 
-- If `arr[scannerOfNewElement] == arr[currentUnique]` → the element is a duplicate, so move the scanner forward.
-- If `arr[scannerOfNewElement] != arr[currentUnique]` → we have found a new unique element.
-  - Move `currentUnique` forward.
-  - Place the new unique element at `arr[currentUnique]`.
-  - Move the scanner forward.
+**Problem:** Return the squares of a sorted array in non-decreasing order.
 
-Continue until the scanner reaches the end of the array.
+**Pattern:** Two Pointers — Opposite Direction
 
-### Key Observation
+**Trigger:** Sorted array + squaring may change order because of negative numbers.
 
-Because the array is sorted, all duplicate occurrences of an element are adjacent.
+**Core Intuition:**
+- `left = 0`, `right = n - 1`
+- Compare absolute values.
+- Place the larger square at the end of the result.
+- Move the corresponding pointer.
+- Fill the result from right to left.
 
-Therefore, we only need to compare the current element with the last unique element.
+**Key Observation:** The largest square must come from either the most negative or the most positive remaining element.
 
-- `currentUnique` separates the unique elements from the remaining elements.
-- `scannerOfNewElement` searches for the next unique element.
-- When a new unique element is found, we place it immediately after the previous unique element.
+**Complexity:**
+- Time: O(n)
+- Space: O(n)
 
-This allows us to remove duplicates without creating another array.
-
-### Example
-
-**Input:**
-
-```text
-[1, 1, 2, 2, 3]
-```
-
-| Step | currentUnique | scannerOfNewElement | Action |
-|---|---:|---:|---|
-| 1 | 0 | 1 | Duplicate 1, skip |
-| 2 | 0 | 2 | New unique 2, place at index 1 |
-| 3 | 1 | 3 | Duplicate 2, skip |
-| 4 | 1 | 4 | New unique 3, place at index 2 |
-
-**Array after processing:**
-
-```text
-[1, 2, 3, 2, 3]
-```
-
-**Return:** `3`
-
-The first three elements contain the unique values. The remaining elements do not matter.
-
-### Algorithm
-
-1. If the array is empty, return 0.
-2. Initialize `currentUnique = 0`.
-3. Initialize `scannerOfNewElement = 1`.
-4. While the scanner is less than the array length:
-   - If the current element is different from the last unique element:
-     - Increment `currentUnique`.
-     - Copy the current element to `arr[currentUnique]`.
-   - Move the scanner forward.
-5. Return `currentUnique + 1`.
-
-### Complexity
-
-| Complexity | Cost |
-|---|---|
-| Time | O(n) |
-| Space | O(1) |
-
-### Mistake / Learning
-
-> Do not use opposite-direction pointers or swapping for this problem. Since the array is sorted, duplicates are adjacent, and we only need to overwrite them with new unique elements.
-
-### Takeaway
-
-When removing duplicates from a sorted array in-place, use a slow pointer to track the position of the last unique element and a fast pointer to find the next unique element.
-
-
-
-```
--------------------------------------------------------------------------------------------
-
-```
-
-
+**My Mistake / Learning:** Don't square elements and assume the original sorted order will remain unchanged.
 
