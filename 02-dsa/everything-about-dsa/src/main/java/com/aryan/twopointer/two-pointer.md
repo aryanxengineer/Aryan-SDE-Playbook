@@ -242,3 +242,80 @@ If sorting is required first, the total time complexity may be O(n log n).
 
 **My Mistake / Learning:** Don't square elements and assume the original sorted order will remain unchanged.
 
+---
+
+## 15. 3Sum
+
+**Problem:** Find all unique triplets whose sum equals 0.
+
+**Pattern:** Sorting + Two Pointers
+
+**Trigger:** Triplet sum + unique combinations.
+
+**Core Intuition:**
+- Sort the array.
+- Fix `i`, set `left = i + 1`, `right = n - 1`.
+- Sum == 0 → add triplet, move both pointers, skip duplicates.
+- Sum > 0 → `right--`.
+- Sum < 0 → `left++`.
+
+**Key Observation:** Sorting allows us to find triplets efficiently and skip duplicates.
+
+**Complexity:**
+- Time: O(n²)
+- Space: O(1) auxiliary space (excluding output).
+
+**My Mistake / Learning:** Sort first, skip duplicate values, and move both pointers after finding a valid triplet.
+
+
+---
+
+## 16. 3Sum Closest
+
+**Problem:** Find the triplet sum closest to the target.
+
+**Pattern:** Sorting + Two Pointers
+
+**Trigger:** Triplet sum + closest target.
+
+**Core Intuition:**
+- Sort the array and initialize `closestSum`.
+- Fix `i`, set `left = i + 1`, `right = n - 1`.
+- Update `closestSum` if current sum is closer.
+- Sum == target → return sum.
+- Sum > target → `right--`.
+- Sum < target → `left++`.
+
+**Key Observation:** Sorting allows us to move pointers based on whether the sum is greater or smaller than the target.
+
+**Complexity:**
+- Time: O(n²)
+- Space: O(1) auxiliary space.
+
+**My Mistake / Learning:** Compare absolute differences, not signed differences. Skip duplicate values only if needed; unlike 3Sum, duplicate triplets are not the main concern.
+
+
+---
+
+## GFG. Triplets with Smaller Sum
+
+**Problem:** Count triplets whose sum is smaller than the given target.
+
+**Pattern:** Sorting + Two Pointers
+
+**Trigger:** Triplet sum + count combinations smaller than target.
+
+**Core Intuition:**
+- Sort the array.
+- Fix `i`, set `left = i + 1`, `right = n - 1`.
+- Sum < target → add `right - left` to count, then `left++`.
+- Sum >= target → `right--`.
+
+**Key Observation:** If `arr[i] + arr[left] + arr[right] < target`, all elements between `left` and `right` form valid triplets with `i` and `left`.
+
+**Complexity:**
+- Time: O(n²)
+- Space: O(1) auxiliary space.
+
+**My Mistake / Learning:** When the sum is smaller than target, count all valid pairs using `right - left` instead of checking each pair individually.
+
