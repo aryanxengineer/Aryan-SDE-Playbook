@@ -369,3 +369,29 @@ If sorting is required first, the total time complexity may be O(n log n).
 **My Mistake / Learning:** After swapping 0 with left, increment both pointers because the incoming value is already processed (1). After swapping 2 with right, don't increment mid because the incoming value is unknown.
 
 
+--- 
+
+## 18. 4Sum
+
+**Problem:** Find all unique quadruplets whose sum equals the target.
+
+**Pattern:** Sorting + Two Pointers (Fix two elements, then apply 2Sum).
+
+**Trigger:** Four elements sum + unique combinations.
+
+**Core Intuition:**
+- Sort the array.
+- Fix `i` and `j` using nested loops.
+- Set `left = j + 1` and `right = n - 1`.
+- Calculate the sum of all four elements using `long`.
+- Sum == target → add quadruplet, move both pointers, skip duplicates.
+- Sum < target → `left++`.
+- Sum > target → `right--`.
+
+**Key Observation:** Sorting allows efficient pointer movement and duplicate skipping.
+
+**Complexity:**
+- Time: O(n³)
+- Space: O(1) auxiliary space (excluding sorting and output).
+
+**My Mistake / Learning:** Use `long` for the sum to prevent integer overflow. Skip duplicates for both fixed elements and pointer values.
