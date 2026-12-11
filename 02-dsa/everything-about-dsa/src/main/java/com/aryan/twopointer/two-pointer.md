@@ -319,3 +319,53 @@ If sorting is required first, the total time complexity may be O(n log n).
 
 **My Mistake / Learning:** When the sum is smaller than target, count all valid pairs using `right - left` instead of checking each pair individually.
 
+
+---
+
+## 713. Subarray Product Less Than K
+
+**Problem:** Count contiguous subarrays whose product is strictly less than `k`.
+
+**Pattern:** Sliding Window + Two Pointers
+
+**Trigger:** Count valid contiguous subarrays using a running product.
+
+**Core Intuition:**
+- Initialize `left = 0`, `product = 1`, `count = 0`.
+- Multiply `product` by `nums[right]`.
+- While `product >= k` → divide by `nums[left]` and `left++`.
+- Add `right - left + 1` to count.
+
+**Key Observation:** Every subarray ending at `right` within the valid window is valid, giving `right - left + 1` subarrays.
+
+**Complexity:**
+- Time: O(n)
+- Space: O(1)
+
+**My Mistake / Learning:** If `k <= 1`, return `0` (assuming all elements are positive).
+
+--- 
+
+## 75. Sort Colors
+
+**Problem:** Sort an array of 0s, 1s, and 2s in-place.
+
+**Pattern:** Three Pointers — Dutch National Flag
+
+**Trigger:** Three distinct values + in-place sorting in one pass.
+
+**Core Intuition:**
+- Initialize `left = 0`, `mid = 0`, `right = n - 1`.
+- `nums[mid] == 0` → swap with left; `left++`, `mid++`.
+- `nums[mid] == 1` → `mid++`.
+- `nums[mid] == 2` → swap with right; `right--` only.
+
+**Key Observation:** Left region contains 0s, middle region contains 1s, and right region contains 2s. After swapping with right, recheck mid because the incoming value is unknown.
+
+**Complexity:**
+- Time: O(n)
+- Space: O(1)
+
+**My Mistake / Learning:** After swapping 0 with left, increment both pointers because the incoming value is already processed (1). After swapping 2 with right, don't increment mid because the incoming value is unknown.
+
+

@@ -44,3 +44,44 @@ LEFT JOIN departments d
 ON e.empId == d.empId
 WHERE d.department IS NULL;
 ```
+
+### RIGHT JOIN
+> RIGHT JOIN returns all records from the right table and matching records from the left table. If no match exists, NULL values are returned for columns of the left table.
+
+```SQL
+SELECT *
+FROM Employee e
+RIGHT JOIN Department d
+ON e.dept_id = d.dept_id;
+```
+
+### FULL JOIN
+> FULL JOIN returns all matched and unmatched records from both tables. Where no match exists, NULL values are returned.
+
+```sql
+SELECT *
+FROM Employee e
+FULL JOIN Department d
+ON e.dept_id = d.dept_id;
+```
+
+### SELF JOIN
+> SELF JOIN is a join where a table is joined with itself using aliases. It is commonly used to represent hierarchical relationships such as employee-manager structures.
+
+```SQL
+SELECT
+e.name AS Employee,
+m.name AS Manager
+FROM Employee e
+LEFT JOIN Employee m
+ON e.manager_id = m.id;
+```
+
+### CROSS JOIN
+> CROSS JOIN returns the Cartesian product of two tables, meaning every row from the first table is combined with every row from the second table.
+
+```sql
+SELECT *
+FROM A
+CROSS JOIN B;
+```
