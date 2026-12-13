@@ -395,3 +395,29 @@ If sorting is required first, the total time complexity may be O(n log n).
 - Space: O(1) auxiliary space (excluding sorting and output).
 
 **My Mistake / Learning:** Use `long` for the sum to prevent integer overflow. Skip duplicates for both fixed elements and pointer values.
+
+
+--- 
+
+## 844. Backspace String Compare
+
+**Problem:** Return `true` if two strings are equal after processing backspaces (`#`).
+
+**Pattern:** Stack (Extra Space).
+
+**Trigger:** String comparison + backspace character + previous character deletion.
+
+**Core Intuition:**
+- Create a stack for each string.
+- Traverse each character.
+- If character is `#`, pop from the stack if it is not empty.
+- Otherwise, push the character.
+- Compare both stacks.
+
+**Key Observation:** A backspace removes the most recently added character. Stack follows LIFO, making it suitable.
+
+**Complexity:**
+- Time: O(n + m)
+- Space: O(n + m)
+
+**My Mistake / Learning:** Always check whether the stack is empty before popping. Consecutive backspaces should not cause errors.
