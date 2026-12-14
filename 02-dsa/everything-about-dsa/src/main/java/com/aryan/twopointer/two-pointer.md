@@ -421,3 +421,29 @@ If sorting is required first, the total time complexity may be O(n log n).
 - Space: O(n + m)
 
 **My Mistake / Learning:** Always check whether the stack is empty before popping. Consecutive backspaces should not cause errors.
+
+
+--- 
+## 581. Shortest Unsorted Continuous Subarray
+
+**Problem:** Find the shortest continuous subarray that needs to be sorted so the entire array becomes sorted.
+
+**Pattern:** Two Pointers (Boundary Expansion).
+
+**Trigger:** Find the minimum continuous range containing all misplaced elements.
+
+**Core Intuition:**
+- Move `low` from left to right until the first element that breaks ascending order.
+- Move `high` from right to left until the first element that breaks ascending order.
+- Find the minimum (`min`) and maximum (`max`) values within this unsorted range.
+- Expand `low` leftward while `arr[low - 1] > min`.
+- Expand `high` rightward while `arr[high + 1] < max`.
+- Return `high - low + 1`.
+
+**Key Observation:** The initial boundaries identify the unsorted region, but some elements outside it may also be misplaced. The minimum and maximum values help expand the boundaries to include all such elements.
+
+**Complexity:**
+- Time: O(n)
+- Space: O(1)
+
+**My Mistake / Learning:** Finding the initial unsorted boundaries is not enough. Always calculate the range's minimum and maximum, then expand both boundaries to include every misplaced element.

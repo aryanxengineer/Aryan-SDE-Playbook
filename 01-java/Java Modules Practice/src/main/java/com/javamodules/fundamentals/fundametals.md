@@ -154,3 +154,81 @@ Internally array uses a forumula to calculate the address = base address + (inde
 
 ### 12. final keyword
 > The final keyword is used to prevent modification, overriding and class inheritance depending on where it is applied.
+
+# Object class: equals, hashCode, toString
+
+### Object Class in Java
+> Every class in java directly or indirectly inherits `Object` class. Because of `Object` class, every object gets methods like.
+
+### equals()
+> It is used to compare content of objects. 
+```java
+String s1 = new String("Rahul");
+String s2 = new String("Rahul");
+
+return s1.equals(s2);
+
+```
+### Why override equals() ?
+> equals() is used to compare object contents. By default it compares references because Object class implementation checks memory locations. We override equals() when we want logical equality based on object data.
+
+```java
+@Override
+public boolean equals(Object obj){
+
+    if(this == obj)
+        return true;
+
+    if(obj == null)
+        return false;
+
+    Student other = (Student)obj;
+
+    return this.id == other.id;
+}
+```
+
+### hashCode()
+> hashCode() returns an integer representation of an object and is used by hash-based collections for fast searching. Whenever equals() is overridden, hashCode() should also be overridden so that equal objects generate the same hash code.
+
+```java
+
+Student s1 = new Student(1);
+Student s2 = new Student(1);
+
+if s1.equals(s2) is true;
+
+then,
+
+s1.hashCode();
+s2.hashCode();
+
+must be same. But same hashCode does not guarantee equals is true, because collisions are possible.
+
+
+@Override
+public int hashCode() {
+    return Integer.hashCode(id);
+}
+
+```
+
+### toString()
+> toString() provides a string representation of an object. By default it prints the class name and hash value. We override it to display meaningful object information for debugging and logging.
+
+```java
+
+// Default output would be - Student@4efbca5a
+
+
+@Override
+public String toString() {
+    return "Student{id=" + id + "}";
+}
+
+Student s = new Student(1);
+
+System.out.println(s);    // Output - Student{id=1}
+
+```
+
